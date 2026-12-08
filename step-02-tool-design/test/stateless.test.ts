@@ -15,11 +15,11 @@ async function rpc(method: string, params: unknown, id = 1) {
   return JSON.parse(dataLine ? dataLine.slice(5).trim() : text);
 }
 
-describe("step 01 server", () => {
-  it("lists greet and get_time", async () => {
+describe("step 02 server", () => {
+  it("lists all six tools", async () => {
     const reply = await rpc("tools/list", {});
     const names = reply.result.tools.map((t: { name: string }) => t.name).sort();
-    expect(names).toEqual(["get_time", "greet"]);
+    expect(names).toEqual(["create_note", "delete_note", "get_note", "get_time", "greet", "list_notes"]);
   });
 
   it("keeps no state between requests: 20 concurrent greet calls each get their own name", async () => {
